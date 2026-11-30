@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="880" viewBox="0 0 1280 880" font-family="Microsoft YaHei, Noto Sans SC, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6b7c"/>
+    </marker>
+    <marker id="arrowDash" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a97a6"/>
+    </marker>
+    <filter id="shadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.08"/>
+    </filter>
+    <style>
+      .box { rx: 10; ry: 10; stroke-width: 1.5; filter: url(#shadow); }
+      .t  { font-size: 16px; font-weight: 600; fill: #1f2a37; }
+      .s  { font-size: 12.5px; fill: #5b6b7c; }
+      .m  { font-size: 11.5px; fill: #7a8794; }
+      .lane { font-size: 13px; font-weight: 700; fill: #8a97a6; letter-spacing: 2px; }
+      .ln { stroke: #5b6b7c; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+      .ln-d { stroke: #8a97a6; stroke-width: 1.4; fill: none; stroke-dasharray: 5 4; marker-end: url(#arrowDash); }
+      .badge { font-size: 11px; fill: #ffffff; font-weight: 700; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="880" fill="#f7f9fb"/>
+
+  <!-- title -->
+  <text x="40" y="46" font-size="24" font-weight="700" fill="#14202b">安魂曲 · 本地语音陪伴机器人 — 系统架构</text>
+  <text x="40" y="70" font-size="13" fill="#7a8794">QQ 消息 → LLM 人设回复 → 本地克隆音色 TTS / 翻唱 → 语音消息；全部推理在本机</text>
+
+  <!-- lane labels -->
+  <text class="lane" x="40" y="118">① 接入与对话</text>
+  <text class="lane" x="40" y="232">② 语音回复链路（TTS）</text>
+  <text class="lane" x="40" y="466">③ 翻唱链路（Seed-VC）</text>
+  <text class="lane" x="40" y="742">④ 基础设施</text>
+
+  <!-- lane 1 -->
+  <rect class="box" x="40" y="132" width="200" height="70" fill="#e8f1fb" stroke="#7fb0e0"/>
+  <text class="t" x="60" y="162">QQ 用户</text>
+  <text class="s" x="60" y="184">群聊 / 私聊 / 语音</text>
+
+  <rect class="box" x="290" y="132" width="220" height="70" fill="#e8f1fb" stroke="#7fb0e0"/>
+  <text class="t" x="310" y="162">SnowLuma</text>
+  <text class="s" x="310" y="184">OneBot v11 · 3000/3001</text>
+
+  <rect class="box" x="560" y="132" width="300" height="70" fill="#e6f4ea" stroke="#7cc08f"/>
+  <text class="t" x="580" y="162">AstrBot 核心</text>
+  <text class="s" x="580" y="184">事件总线 · 插件链 · 会话 · 人设</text>
+
+  <rect class="box" x="910" y="132" width="320" height="70" fill="#f3ecfb" stroke="#b48ad8"/>
+  <text class="t" x="930" y="162">LLM Provider</text>
+  <text class="s" x="930" y="184">DeepSeek Flash（人设 / 路由 / 兜底）</text>
+
+  <path class="ln" d="M 240 167 H 286"/>
+  <path class="ln" d="M 510 167 H 556"/>
+  <path class="ln" d="M 860 167 H 906"/>
+
+  <!-- lane 2 -->
+  <rect class="box" x="40" y="246" width="250" height="96" fill="#e6f4ea" stroke="#7cc08f"/>
+  <text class="t" x="60" y="276">插件链</text>
+  <text class="s" x="60" y="298">@过滤 · 话题过滤 · 表情过滤</text>
+  <text class="s" x="60" y="318">身份注入 · 设定守卫 · 报错兜底</text>
+
+  <rect class="box" x="330" y="246" width="240" height="96" fill="#e6f4ea" stroke="#7cc08f"/>
+  <text class="t" x="350" y="276">语音路由 target_voice</text>
+  <text class="s" x="350" y="298">按场景概率决定发 / 不发</text>
+  <text class="s" x="350" y="318">挑句 → 截断 → 调 TTS</text>
+
+  <rect class="box" x="610" y="246" width="220" height="96" fill="#fff4e5" stroke="#e0b070"/>
+  <text class="t" x="630" y="276">TTS shim :8899</text>
+  <text class="s" x="630" y="298">IndexTTS 兼容协议</text>
+  <text class="s" x="630" y="318">静态服务发现 / 守护</text>
+
+  <rect class="box" x="870" y="246" width="250" height="96" fill="#fff4e5" stroke="#e0b070"/>
+  <text class="t" x="890" y="276">TTS daemon :7870</text>
+  <text class="s" x="890" y="298">GPT-SoVITS v2Pro 微调</text>
+  <text class="s" x="890" y="318">e50_s9700 · speed 0.8</text>
+
+  <path class="ln" d="M 290 294 H 326"/>
+  <path class="ln" d="M 570 294 H 606"/>
+  <path class="ln" d="M 830 294 H 866"/>
+
+  <rect class="box" x="870" y="386" width="250" height="64" fill="#fff9e6" stroke="#e0c070"/>
+  <text class="t" x="890" y="414">语音后处理</text>
+  <text class="s" x="890" y="435">高通 50Hz · 淡入淡出 · 静音限幅 · 响度</text>
+  <path class="ln" d="M 995 342 V 382"/>
+
+  <rect class="box" x="610" y="386" width="220" height="64" fill="#eef3f8" stroke="#9fb0c2"/>
+  <text class="t" x="630" y="414">语音消息</text>
+  <text class="s" x="630" y="435">≤60 秒 · 直接发往 QQ</text>
+  <path class="ln" d="M 866 418 H 834"/>
+
+  <!-- lane 3 -->
+  <rect class="box" x="40" y="480" width="240" height="96" fill="#e6f4ea" stroke="#7cc08f"/>
+  <text class="t" x="60" y="510">翻唱插件 sing</text>
+  <text class="s" x="60" y="532">/翻唱 · 语境判断 · 歌名搜索</text>
+  <text class="s" x="60" y="552">别名 taygedo → 本地素材</text>
+
+  <rect class="box" x="320" y="480" width="230" height="96" fill="#fff4e5" stroke="#e0b070"/>
+  <text class="t" x="340" y="510">封面服务 :7872</text>
+  <text class="s" x="340" y="532">任务队列 · 串行锁</text>
+  <text class="s" x="340" y="552">失败回退 RVC</text>
+
+  <rect class="box" x="590" y="470" width="300" height="120" fill="#fdeef0" stroke="#dd9aa8"/>
+  <text class="t" x="610" y="500">预处理 12 步（cover.py）</text>
+  <text class="s" x="610" y="522">下载 → 分离 → 旁白过滤 → 移调</text>
+  <text class="s" x="610" y="542">对唱检测 → 变速 → 去留白 → 去混响</text>
+  <text class="s" x="610" y="562">F0 报告 → 清洗 → 60 步扩散转换</text>
+
+  <rect class="box" x="930" y="470" width="300" height="120" fill="#fdeef0" stroke="#dd9aa8"/>
+  <text class="t" x="950" y="500">Seed-VC V1（微调）</text>
+  <text class="s" x="950" y="522">DiT + whisper-base-f0-44k</text>
+  <text class="s" x="950" y="542">weighted80 · 60 步 · CFG 0.5 · fp16</text>
+  <text class="s" x="950" y="562">备用：RVC anthem_A_final</text>
+
+  <path class="ln" d="M 280 528 H 316"/>
+  <path class="ln" d="M 550 528 H 586"/>
+  <path class="ln" d="M 890 530 H 926"/>
+
+  <rect class="box" x="930" y="626" width="300" height="66" fill="#fff9e6" stroke="#e0c070"/>
+  <text class="t" x="950" y="654">后处理 + 切分</text>
+  <text class="s" x="950" y="675">谱减 0.5 · 去齿音 · 句尾不切断 · ≤45 秒/条</text>
+  <path class="ln" d="M 1080 590 V 622"/>
+
+  <rect class="box" x="590" y="626" width="300" height="66" fill="#eef3f8" stroke="#9fb0c2"/>
+  <text class="t" x="610" y="654">多条语音消息</text>
+  <text class="s" x="610" y="675">90 秒成片 → 2 条 · 按气口切</text>
+  <path class="ln" d="M 926 659 H 894"/>
+
+  <!-- lane 4 -->
+  <rect class="box" x="40" y="756" width="220" height="80" fill="#eef3f8" stroke="#9fb0c2"/>
+  <text class="t" x="60" y="784">ASR :7871</text>
+  <text class="s" x="60" y="806">FunASR Paraformer + VAD</text>
+
+  <rect class="box" x="290" y="756" width="240" height="80" fill="#eef3f8" stroke="#9fb0c2"/>
+  <text class="t" x="310" y="784">存储</text>
+  <text class="s" x="310" y="806">covers / 权重 / 日志 / 数据集</text>
+
+  <rect class="box" x="560" y="756" width="280" height="80" fill="#eef3f8" stroke="#9fb0c2"/>
+  <text class="t" x="580" y="784">运维</text>
+  <text class="s" x="580" y="806">启动脚本 · 看门狗 · 定时任务</text>
+
+  <rect class="box" x="870" y="756" width="360" height="80" fill="#eef3f8" stroke="#9fb0c2"/>
+  <text class="t" x="890" y="784">GPU：RTX 4060 Laptop 8GB</text>
+  <text class="s" x="890" y="806">TTS 与翻唱串行占用，翻唱时语音会排队</text>
+
+  <!-- dashed links -->
+  <path class="ln-d" d="M 566 203 V 242"/>
+  <path class="ln-d" d="M 170 203 V 242"/>
+  <path class="ln-d" d="M 160 572 V 752"/>
+  <path class="ln-d" d="M 435 578 V 752"/>
+  <path class="ln-d" d="M 700 746 V 692"/>
+
+  <!-- side notes -->
+  <text class="m" x="40" y="858">说明：实线为请求/数据流，虚线为旁路依赖；端口为 127.0.0.1 本地监听。</text>
+  <text class="m" x="760" y="858">架构图版本 2026-11 · 与线上实现同步</text>
+</svg>
